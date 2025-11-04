@@ -1,0 +1,122 @@
+/* Tipografías y colores base */
+:root{
+  --bg: #fefbf3;
+  --ink:#09353f;
+  --card:#ffffff;
+  --ring: rgba(0,0,0,.06);
+
+  --sea: linear-gradient(135deg,#8be0f3,#4fd1e0);
+  --sand: linear-gradient(135deg,#ffe9b0,#ffdca0);
+  --sunset: linear-gradient(135deg,#ffd08a,#ff9a76);
+  --coral: linear-gradient(135deg,#ffb6a3,#ff7a7a);
+  --lime: linear-gradient(135deg,#d5f3a5,#aaf09a);
+  --ocean: linear-gradient(135deg,#9cd3ff,#66b2ff);
+}
+:root.dark{
+  --bg:#0b1b21;
+  --ink:#eaffff;
+  --card:#0f242b;
+  --ring: rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(900px 400px at -10% -10%, #b9f4ff55 0%, transparent 60%),
+    radial-gradient(900px 400px at 110% -10%, #ffd29e55 0%, transparent 60%),
+    conic-gradient(from 180deg at 50% 100%, #fff0 0 25%, #ffe9d622 0 50%, #fff0 0 75%, #dffcf522 0);
+  background-color: var(--bg);
+  color:var(--ink);
+}
+
+/* Top bar */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 16px; backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+  border-bottom: 1px solid #ffffff66;
+}
+:root.dark .topbar{ background: linear-gradient(180deg, rgba(15,36,43,.9), rgba(15,36,43,.6)); border-color:#1b4e59; }
+.topbar h1{
+  font-family:'Baloo 2', cursive; margin:0; letter-spacing:.5px;
+  font-size: clamp(36px, 6vw, 56px);
+  text-shadow: 0 2px 0 #ffffffaa;
+}
+:root.dark .topbar h1{ text-shadow:none; }
+
+.controls{ display:flex; gap:8px }
+.controls button{
+  border:0; cursor:pointer; border-radius:10px; padding:10px 12px; font-size:18px;
+  background:linear-gradient(90deg,#ff7a59,#19c2d6); color:#fff; box-shadow:0 0 0 1px #063244, 0 10px 24px rgba(6,50,68,.25);
+  transition: transform .2s, filter .2s;
+}
+.controls button:hover{ transform: translateY(-1px); filter: brightness(1.05) }
+
+/* Hero wave */
+.hero{ position:relative; overflow:hidden; padding: 8px 0 24px; text-align:center }
+.hero .halo{
+  height: 18px;
+  background:
+    radial-gradient(50px 8px at 50% 0, #fff 0, #fff0 70%) repeat-x,
+    radial-gradient(90px 12px at 50% 18px, #fff 0, #fff0 70%) repeat-x;
+  background-size: 200px 18px, 240px 18px;
+  background-position: 0 0, 60px 0;
+  opacity:.9;
+}
+.subtitle{ margin: 6px 0 0; opacity:.8 }
+
+/* Menu blocks */
+.menu{
+  width:min(1100px, 92%);
+  margin: 18px auto 48px;
+  display:grid; gap:16px;
+}
+.block{
+  background:var(--card);
+  border-radius:20px; padding:16px 18px 8px;
+  box-shadow: 0 1px 0 #fff, 0 0 0 1px var(--ring), 0 16px 40px rgba(0,0,0,.08);
+  position:relative; overflow:hidden;
+  animation: pop .4s ease both;
+}
+.block:before{
+  content:''; position:absolute; inset:-40% auto auto -40%;
+  width:260px; height:260px; border-radius:50%;
+  filter: blur(18px); opacity:.35;
+}
+.block.sea:before{ background: var(--sea) }
+.block.sand:before{ background: var(--sand) }
+.block.sunset:before{ background: var(--sunset) }
+.block.coral:before{ background: var(--coral) }
+.block.lime:before{ background: var(--lime) }
+.block.ocean:before{ background: var(--ocean) }
+
+.block h2{
+  font-family:'Baloo 2',cursive; margin:0 0 6px; font-size:28px;
+  background: linear-gradient(90deg,#ff7a59,#19c2d6); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.block ul{ margin:8px 0 14px 18px; line-height:1.85 }
+.block li{ transition: background .2s, transform .2s; border-radius:8px; padding:2px 6px; }
+.block li:hover{ background: #00000008; transform: translateX(2px) }
+.block li.extra{ opacity:.8; font-style: italic }
+
+/* Footer */
+.footer{ text-align:center; padding: 8px 12px 38px; opacity:.8 }
+
+/* Dark overrides */
+:root.dark body{ background-color: var(--bg) }
+:root.dark .block{ box-shadow: 0 0 0 1px #0e3a43, 0 18px 40px rgba(0,0,0,.4) }
+:root.dark .topbar h1{ color:#eaffff }
+
+@keyframes pop{ from{ transform: translateY(6px); opacity:0 } to{ transform:none; opacity:1 } }
+
+/* Print: limpia, dos columnas si cabe */
+@media print{
+  .topbar, .hero, .footer { display:none }
+  body{ background:#fff; color:#000 }
+  .menu{ width:100%; grid-template-columns: 1fr 1fr; gap:10px }
+  .block{ box-shadow:none; border:1px solid #ccc; break-inside: avoid }
+  .block:before{ display:none }
+}
